@@ -390,7 +390,7 @@ button {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
   gap: var(--space-lg);
-  align-items: stretch;
+  align-items: start;
 }
 
 .program-card {
@@ -502,6 +502,75 @@ button {
 .detail-list li strong {
   color: var(--on-surface);
   font-weight: 700;
+}
+
+/* Controle de Detalhes Progressivos nos Cards Comparativos */
+.comparison-grid:not(.is-filtered) .program-card:not(.is-expanded) .extra-detail-group,
+.comparison-grid:not(.is-filtered) .program-card:not(.is-expanded) .extra-detail-item {
+  display: none;
+}
+
+.comparison-grid:not(.is-filtered) .program-card:not(.is-expanded) .topic-group[data-topic="direitos"] {
+  border-bottom: none;
+  padding-bottom: 0;
+}
+
+.comparison-grid.is-filtered .card-details-footer {
+  display: none;
+}
+
+.card-details-footer {
+  margin-top: auto;
+  padding-top: var(--space-sm);
+  border-top: 1px dashed var(--purple-border);
+  display: flex;
+  justify-content: flex-end;
+}
+
+.program-card.green .card-details-footer {
+  border-top-color: var(--green-border);
+}
+
+.card-details-btn {
+  width: 100%;
+  padding: 0.65rem 1rem;
+  font-size: 0.85rem;
+  font-weight: 700;
+  border-radius: var(--rounded);
+  border: 1px solid var(--purple-border);
+  background-color: var(--surface-purple-soft);
+  color: var(--purple-800);
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.45rem;
+  transition: background-color var(--dur-short) var(--ease-out), border-color var(--dur-short) var(--ease-out), color var(--dur-short) var(--ease-out);
+}
+
+.card-details-btn:hover {
+  background-color: var(--surface-purple-subtle);
+  border-color: var(--purple-700);
+  color: var(--purple-900);
+}
+
+.program-card.green .card-details-btn {
+  border-color: var(--green-border);
+  background-color: var(--surface-green-soft);
+  color: var(--green-800);
+}
+
+.program-card.green .card-details-btn:hover {
+  background-color: var(--surface-green-subtle);
+  border-color: var(--green-700);
+  color: var(--green-900);
+}
+
+.card-details-chevron {
+  transition: transform var(--dur-short) var(--ease-out);
+}
+
+.program-card.is-expanded .card-details-chevron {
+  transform: rotate(180deg);
 }
 
 /* Simulador Interativo */

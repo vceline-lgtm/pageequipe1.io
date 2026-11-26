@@ -36,7 +36,8 @@ const PARTNER_DATA = {
 let appState = {
   activeFilter: 'todos',
   simTab: 'estudante',
-  checkedItems: {}
+  checkedItems: {},
+  expandedCards: {}
 };
 
 // Inicialização da Aplicação
@@ -45,6 +46,12 @@ async function initApp() {
     if (window.notebookAppApi && window.notebookAppApi.getAppState) {
       const savedState = await window.notebookAppApi.getAppState();
       if (savedState) {
+        if (savedState.expandedCards) {
+          appState.expandedCards = savedState.expandedCards;
+          Object.keys(savedState.expandedCards).forEach(function(cardId) {
+            setCardExpandedUI(cardId, Boolean(savedState.expandedCards[cardId]));
+          });
+        }
         if (savedState.activeFilter) {
           filterComparison(savedState.activeFilter);
         }
@@ -78,6 +85,33 @@ async function persistState() {
   }
 }
 
+// Expandir / Recolher Detalhes dos Cards Comparativos
+function setCardExpandedUI(cardId, expanded) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+
+  card.classList.toggle('is-expanded', expanded);
+
+  const btn = card.querySelector('.card-details-btn');
+  const label = card.querySelector('.card-details-label');
+  if (btn) {
+    btn.setAttribute('aria-expanded', expanded ? 'true' : 'false');
+  }
+  if (label) {
+    label.textContent = expanded ? 'Ocultar detalhes' : 'Detalhes';
+  }
+}
+
+function toggleCardDetails(cardId) {
+  const card = document.getElementById(cardId);
+  if (!card) return;
+
+  const nextExpanded = !card.classList.contains('is-expanded');
+  appState.expandedCards[cardId] = nextExpanded;
+  setCardExpandedUI(cardId, nextExpanded);
+  persistState();
+}
+
 // Filtro do Comparativo
 function filterComparison(topic) {
   appState.activeFilter = topic;
@@ -103,11 +137,16 @@ function filterComparison(topic) {
     currentBtn.classList.add('active');
   }
 
+  const grid = document.querySelector('.comparison-grid');
+  if (grid) {
+    grid.classList.toggle('is-filtered', topic !== 'todos');
+  }
+
   const allGroups = document.querySelectorAll('.topic-group');
   allGroups.forEach(function(group) {
     const groupTopic = group.getAttribute('data-topic');
     if (topic === 'todos' || groupTopic === topic) {
-      group.style.display = 'block';
+      group.style.display = '';
     } else {
       group.style.display = 'none';
     }
