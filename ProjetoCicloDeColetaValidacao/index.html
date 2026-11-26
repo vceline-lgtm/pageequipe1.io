@@ -13,117 +13,8 @@
     <!-- Lucide Icons -->
     <script src="https://unpkg.com/lucide@latest"></script>
     <!-- Tailwind Configuration -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                        mono: ['JetBrains Mono', 'monospace'],
-                    },
-                    colors: {
-                        chumbo: {
-                            950: '#0d0f12',
-                            900: '#12151a',
-                            800: '#181c24',
-                            700: '#212733',
-                            600: '#2e3646',
-                            500: '#475369'
-                        },
-                        neon: {
-                            lime: '#ccff00',
-                            limeHover: '#b3e600',
-                            blue: '#00f0ff',
-                            blueHover: '#00d8e6',
-                            purple: '#b700ff'
-                        }
-                    },
-                    boxShadow: {
-                        'neon-lime': '0 0 15px rgba(204, 255, 0, 0.4), 0 0 30px rgba(204, 255, 0, 0.2)',
-                        'neon-lime-lg': '0 0 25px rgba(204, 255, 0, 0.6), 0 0 50px rgba(204, 255, 0, 0.3)',
-                        'neon-blue': '0 0 15px rgba(0, 240, 255, 0.4), 0 0 30px rgba(0, 240, 255, 0.2)',
-                        'neon-blue-lg': '0 0 25px rgba(0, 240, 255, 0.6), 0 0 50px rgba(0, 240, 255, 0.3)',
-                    }
-                }
-            }
-        }
-    </script>
-    <style>
-        body {
-            font-family: 'Inter', sans-serif;
-            background-color: #0d0f12;
-            color: #e2e8f0;
-        }
-        
-        /* Grid de Fundo Futurista */
-        .bg-grid-pattern {
-            background-size: 35px 35px;
-            background-image: 
-                linear-gradient(to right, rgba(0, 240, 255, 0.04) 1px, transparent 1px),
-                linear-gradient(to bottom, rgba(204, 255, 0, 0.04) 1px, transparent 1px);
-        }
-
-        /* Glassmorphism Neon */
-        .glass-card {
-            background: rgba(24, 28, 36, 0.75);
-            backdrop-filter: blur(14px);
-            border: 1px solid rgba(255, 255, 255, 0.08);
-        }
-
-        .glass-card-neon {
-            background: rgba(24, 28, 36, 0.85);
-            backdrop-filter: blur(16px);
-            border: 1px solid rgba(0, 240, 255, 0.2);
-            box-shadow: inset 0 0 15px rgba(0, 240, 255, 0.05);
-        }
-
-        /* Efeitos de Borda Neon Animados/Glow */
-        .neon-border-lime {
-            border: 1px solid #ccff00;
-            box-shadow: 0 0 12px rgba(204, 255, 0, 0.35);
-        }
-        
-        .neon-border-blue {
-            border: 1px solid #00f0ff;
-            box-shadow: 0 0 12px rgba(0, 240, 255, 0.35);
-        }
-
-        .hover-neon-lime:hover {
-            border-color: #ccff00;
-            box-shadow: 0 0 20px rgba(204, 255, 0, 0.4);
-        }
-
-        .hover-neon-blue:hover {
-            border-color: #00f0ff;
-            box-shadow: 0 0 20px rgba(0, 240, 255, 0.4);
-        }
-
-        /* Texto Glow Neon */
-        .text-glow-lime {
-            text-shadow: 0 0 10px rgba(204, 255, 0, 0.6);
-        }
-
-        .text-glow-blue {
-            text-shadow: 0 0 10px rgba(0, 240, 255, 0.6);
-        }
-
-        /* Scrollbar Personalizado */
-        ::-webkit-scrollbar {
-            width: 8px;
-        }
-        ::-webkit-scrollbar-track {
-            background: #0d0f12;
-        }
-        ::-webkit-scrollbar-thumb {
-            background: #212733;
-            border-radius: 4px;
-            border: 1px solid rgba(0, 240, 255, 0.2);
-        }
-        ::-webkit-scrollbar-thumb:hover {
-            background: #00f0ff;
-            box-shadow: 0 0 10px #00f0ff;
-        }
-    </style>
+    <script src="tailwind-config.js"></script>
+    <link rel="stylesheet" href="style.css">
 </head>
 <body class="bg-chumbo-950 text-slate-100 antialiased selection:bg-neon-lime selection:text-chumbo-950">
 
@@ -376,12 +267,15 @@
         </div>
     </section>
 
-    <!-- Main Objectives (🎯 Objetivo Principal) -->
+    <!-- Main Objectives (Objetivo Principal) -->
     <section id="objetivos" class="py-20 bg-chumbo-900 border-t border-chumbo-700 relative">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="max-w-3xl">
                 <span class="text-xs font-extrabold uppercase tracking-widest text-neon-blue text-glow-blue">Diretriz Central</span>
-                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-6">🎯 Objetivo Principal</h2>
+                <h2 class="text-3xl sm:text-4xl font-bold text-white mt-2 mb-6 flex items-center gap-3">
+                    <i data-lucide="target" class="w-8 h-8 text-neon-blue shrink-0"></i>
+                    <span>Objetivo Principal</span>
+                </h2>
                 <p class="text-slate-300 text-lg leading-relaxed mb-8">
                     Fortalecer os processos de <strong class="text-neon-lime">coleta, validação, organização e qualificação</strong> dos dados da Plataforma Nilo Peçanha (PNP). A iniciativa visa garantir maior confiabilidade e consistência às informações institucionais utilizadas para a análise, planejamento e acompanhamento estratégico da Rede Federal.
                 </p>
@@ -436,12 +330,15 @@
         </div>
     </section>
 
-    <!-- Operational Activities / Pillars (📋 Atividades e Atuação) -->
+    <!-- Operational Activities / Pillars (Atividades e Atuação) -->
     <section id="pilares" class="py-20 bg-chumbo-950">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
             <div class="text-center max-w-3xl mx-auto mb-16">
                 <h2 class="text-xs font-extrabold uppercase tracking-widest text-neon-lime mb-2 text-glow-lime">Estrutura Operacional</h2>
-                <h3 class="text-3xl sm:text-4xl font-bold text-white tracking-tight">📋 Atividades e Atuação</h3>
+                <h3 class="text-3xl sm:text-4xl font-bold text-white tracking-tight inline-flex items-center justify-center gap-3">
+                    <i data-lucide="clipboard-list" class="w-8 h-8 text-neon-lime shrink-0"></i>
+                    <span>Atividades e Atuação</span>
+                </h3>
                 <p class="text-slate-400 mt-3 text-base">Frentes de trabalho dedicadas ao aprimoramento da governança de dados.</p>
             </div>
 
@@ -694,59 +591,6 @@
     </footer>
 
     <!-- Interactive Scripts -->
-    <script>
-        // Inicializa os ícones do Lucide
-        lucide.createIcons();
-
-        // Toggle do Menu Mobile
-        const mobileBtn = document.getElementById('mobile-menu-btn');
-        const mobileMenu = document.getElementById('mobile-menu');
-        const mobileLinks = document.querySelectorAll('.mobile-nav-link');
-
-        mobileBtn.addEventListener('click', () => {
-            mobileMenu.classList.toggle('hidden');
-        });
-
-        mobileLinks.forEach(link => {
-            link.addEventListener('click', () => {
-                mobileMenu.classList.add('hidden');
-            });
-        });
-
-        // Script do Simulador Interativo
-        function runSimulation() {
-            const output = document.getElementById('sim-output');
-            const status = document.getElementById('sim-status');
-            const btn = document.getElementById('btn-run-sim');
-
-            btn.disabled = true;
-            btn.classList.add('opacity-50', 'cursor-not-allowed');
-            status.textContent = 'AUDITANDO...';
-            status.className = 'text-neon-blue font-bold animate-pulse';
-
-            output.innerHTML = `
-                <p class="text-neon-blue flex items-center gap-2">
-                    <i data-lucide="loader-2" class="w-4 h-4 animate-spin"></i>
-                    <span>[0.00s] Conectando com a base de dados do IFRN Campus Canguaretama...</span>
-                </p>
-            `;
-            lucide.createIcons();
-
-            setTimeout(() => {
-                output.innerHTML += `
-                    <p class="text-slate-300 flex items-center gap-2">
-                        <i data-lucide="search" class="w-4 h-4 text-neon-lime"></i>
-                        <span>[0.45s] Analisando 14.390 matrículas ativas e vínculos educacionais...</span>
-                    </p>
-                `;
-                lucide.createIcons();
-            }, 600);
-
-            setTimeout(() => {
-                output.innerHTML += `
-                    <p class="text-neon-lime flex items-center gap-2">
-                        <i data-lucide="check-circle" class="w-4 h-4 text-neon-lime"></i>
-                        <span>[1.10s] 14.382 registros homologados sem divergências.</span>
-                    </p>
-                    <p class="text-neon-blue flex items-center gap-2">
-                        <i data-lucide="
+    <script src="script.js"></script>
+</body>
+</html>

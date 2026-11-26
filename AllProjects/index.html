@@ -1,0 +1,476 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Portal de Projetos de Extensão | IFRN Campus Canguaretama</title>
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Google Fonts Inter & Outfit -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+    <script src="tailwind-config.js"></script>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body class="bg-mesh min-h-screen flex flex-col justify-between selection:bg-brand-accent selection:text-white relative">
+
+    <!-- Grade Decorativa de Fundo -->
+    <div class="bg-grid-overlay fixed inset-0 pointer-events-none z-0"></div>
+
+    <!-- Barra de Navegação Superior -->
+    <header class="sticky top-0 z-40 border-b border-slate-800/80 bg-brand-dark/80 backdrop-blur-md">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-4">
+            <a href="#outdoor" class="flex items-center gap-3 group">
+                <div class="w-9 h-9 rounded-lg bg-gradient-to-br from-brand-accent to-brand-cyan flex items-center justify-center text-white shadow-md shadow-indigo-500/20">
+                    <i class="fa-solid fa-layer-group text-sm"></i>
+                </div>
+                <div class="flex flex-col">
+                    <span class="font-display font-bold text-sm sm:text-base text-white tracking-tight leading-none group-hover:text-brand-cyan transition-colors">
+                        Hub de Projetos IFRN
+                    </span>
+                    <span class="text-[11px] text-slate-400 font-medium">Campus Canguaretama</span>
+                </div>
+            </a>
+
+            <nav class="hidden md:flex items-center gap-6 text-sm font-medium text-slate-300" aria-label="Navegação principal">
+                <a href="#projetos" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-diagram-project text-xs text-brand-cyan"></i> Projetos
+                </a>
+                <a href="#hub" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-compass text-xs text-brand-accent"></i> Ecossistema
+                </a>
+                <button onclick="openModal('sobre-projeto')" class="hover:text-white transition-colors flex items-center gap-1.5">
+                    <i class="fa-solid fa-circle-info text-xs text-brand-purple"></i> Sobre
+                </button>
+            </nav>
+
+            <a href="#projetos" class="inline-flex items-center gap-2 px-3.5 py-2 rounded-lg bg-slate-800/80 hover:bg-slate-700/80 border border-slate-700 text-xs font-semibold text-white transition-all">
+                <i class="fa-solid fa-folder-open text-brand-cyan"></i>
+                <span>Ver Projetos</span>
+            </a>
+        </div>
+    </header>
+
+    <main class="relative z-10 flex-1">
+        <!-- SECTION 1: Hero / Outdoor Digital -->
+        <section id="outdoor" class="relative pt-14 pb-12 md:pt-20 md:pb-16 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <div class="text-center max-w-4xl mx-auto">
+
+                <!-- Badge de Status -->
+                <div class="inline-flex items-center gap-2.5 px-4 py-1.5 rounded-full border border-emerald-500/30 bg-emerald-500/10 text-emerald-300 text-xs sm:text-sm font-medium mb-6">
+                    <span class="w-2 h-2 rounded-full bg-emerald-400 pulse-dot"></span>
+                    <span>Projetos Ativos 2026</span>
+                    <span class="text-emerald-500/60">|</span>
+                    <span>Extensão &amp; Pesquisa IFRN</span>
+                </div>
+
+                <!-- Título Principal -->
+                <h1 class="font-display text-4xl sm:text-5xl lg:text-6xl font-extrabold text-white tracking-tight leading-[1.12] mb-6">
+                    Inovação, Trabalho e Cidadania no
+                    <span class="bg-gradient-to-r from-brand-accent via-brand-cyan to-brand-purple bg-clip-text text-transparent">
+                        Litoral Sul Potiguar
+                    </span>
+                </h1>
+
+                <!-- Subtítulo -->
+                <p class="text-slate-300 text-base sm:text-lg lg:text-xl font-normal leading-relaxed mb-9 max-w-3xl mx-auto">
+                    Repositório integrado das iniciativas de extensão do IFRN Campus Canguaretama: acesso ao mundo do trabalho, validação de dados educacionais e fortalecimento de saberes agroecológicos.
+                </p>
+
+                <!-- Ações Rápidas -->
+                <div class="flex flex-wrap justify-center gap-3.5 mb-12">
+                    <a href="#projetos" class="px-6 py-3.5 rounded-xl bg-gradient-to-r from-brand-accent to-brand-purple text-white font-semibold text-sm sm:text-base hover:opacity-95 transition-all shadow-lg shadow-indigo-500/25 flex items-center gap-2.5">
+                        <i class="fa-solid fa-rocket"></i>
+                        <span>Acessar os 3 Projetos</span>
+                    </a>
+                    <a href="#hub" class="px-5 py-3.5 rounded-xl glass-card text-slate-200 font-semibold text-sm sm:text-base hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-compass text-brand-cyan"></i>
+                        <span>Portais Integrados</span>
+                    </a>
+                    <button onclick="openModal('sobre-projeto')" class="px-5 py-3.5 rounded-xl glass-card text-slate-200 font-semibold text-sm sm:text-base hover:text-white transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-circle-info text-brand-purple"></i>
+                        <span>Sobre o Programa</span>
+                    </button>
+                </div>
+
+                <!-- Indicadores Rápidos -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4 max-w-3xl mx-auto text-left">
+                    <div class="glass-card rounded-xl px-5 py-4 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-lg bg-indigo-500/15 border border-indigo-500/25 text-indigo-400 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-folder-tree"></i>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-white leading-none mb-1 counter" data-target="3">0</div>
+                            <div class="text-xs text-slate-400 font-medium">Projetos Publicados</div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl px-5 py-4 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-lg bg-cyan-500/15 border border-cyan-500/25 text-cyan-400 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-globe"></i>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-white leading-none mb-1 counter" data-target="4">0</div>
+                            <div class="text-xs text-slate-400 font-medium">Portais de Fomento &amp; IA</div>
+                        </div>
+                    </div>
+                    <div class="glass-card rounded-xl px-5 py-4 flex items-center gap-4">
+                        <div class="w-11 h-11 rounded-lg bg-emerald-500/15 border border-emerald-500/25 text-emerald-400 flex items-center justify-center text-lg shrink-0">
+                            <i class="fa-solid fa-graduation-cap"></i>
+                        </div>
+                        <div>
+                            <div class="font-display text-2xl font-bold text-white leading-none mb-1">IFRN</div>
+                            <div class="text-xs text-slate-400 font-medium">Campus Canguaretama</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- SECTION 2: Projetos das Pastas do Repositório -->
+        <section id="projetos" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-cyan mb-2">
+                        <i class="fa-solid fa-diagram-project"></i>
+                        <span>Acervo de Projetos</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                        Projetos de Extensão Disponíveis
+                    </h2>
+                    <p class="text-slate-400 text-sm max-w-2xl">
+                        Acesse diretamente a página interativa de cada um dos três projetos desenvolvidos e hospedados neste repositório.
+                    </p>
+                </div>
+            </div>
+
+            <div class="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
+                <!-- Projeto 1: Turismo e Eventos -->
+                <article class="glass-card project-card rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/15 border border-indigo-500/30 text-indigo-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-briefcase"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/15 text-indigo-300 border border-indigo-500/25">
+                                <i class="fa-solid fa-scale-balanced text-[10px]"></i> ODS 8 • Turismo
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white mb-2 leading-snug">
+                            Estratégias de Acesso ao Mundo do Trabalho
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Guia normativo comparativo (Jovem Aprendiz e Estágio), simulador de elegibilidade e articulação profissional para os setores de turismo e eventos em Tibau do Sul.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300">
+                            <i class="fa-solid fa-user-tie text-indigo-400"></i>
+                            <span>Coord.: <strong class="text-white">Prof. Dr. Wagner Fernandes Costa</strong></span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                            <a href="../projeto1/index.html" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-md shadow-indigo-500/20">
+                                <span>Abrir Projeto</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="openModal('sobre-projeto')" class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all" title="Detalhes do projeto">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 2: PNP Ciclos de Coleta e Validação -->
+                <article class="glass-card project-card project-emerald rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-cyan-500/15 border border-cyan-500/30 text-cyan-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-database"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-cyan-500/15 text-cyan-300 border border-cyan-500/25">
+                                <i class="fa-solid fa-chart-line text-[10px]"></i> PNP • Dados
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white mb-2 leading-snug">
+                            PNP: CCV – Ciclos de Coleta e Validação
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Plataforma de apoio aos ciclos de coleta e validação da Plataforma Nilo Peçanha, fortalecendo a integridade e consistência dos dados da Rede Federal.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300">
+                            <i class="fa-solid fa-user-tie text-cyan-400"></i>
+                            <span>Coord.: <strong class="text-white">Prof. Neilson Ferreira de Lima</strong></span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                            <a href="../ProjetoCicloDeColetaValidacao/index.html" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-cyan-600 hover:bg-cyan-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-md shadow-cyan-500/20">
+                                <span>Abrir Projeto</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="openModal('projeto-ccv')" class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all" title="Detalhes do projeto">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+                <!-- Projeto 3: Viver da Terra -->
+                <article class="glass-card project-card project-amber rounded-2xl p-6 flex flex-col justify-between">
+                    <div>
+                        <div class="flex items-center justify-between mb-5">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/15 border border-emerald-500/30 text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-seedling"></i>
+                            </div>
+                            <span class="inline-flex items-center gap-1.5 text-[11px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/15 text-emerald-300 border border-emerald-500/25">
+                                <i class="fa-solid fa-earth-americas text-[10px]"></i> Agroecologia
+                            </span>
+                        </div>
+
+                        <h3 class="font-display text-xl font-bold text-white mb-2 leading-snug">
+                            Viver da Terra: Cultivando Saberes
+                        </h3>
+                        <p class="text-slate-400 text-sm leading-relaxed mb-5">
+                            Iniciativa de educação popular, agroecologia e fortalecimento de territórios, articulando autonomia comunitária e saberes da agricultura familiar.
+                        </p>
+                    </div>
+
+                    <div class="space-y-4">
+                        <div class="flex items-center gap-2.5 px-3 py-2.5 rounded-xl bg-slate-900/70 border border-slate-800 text-xs text-slate-300">
+                            <i class="fa-solid fa-user-tie text-emerald-400"></i>
+                            <span>Coord.: <strong class="text-white">Profª. Monik de Oliveira Lopes Neves</strong></span>
+                        </div>
+
+                        <div class="pt-3 border-t border-slate-800/80 flex items-center justify-between gap-3">
+                            <a href="../ProjetoViverDaTerra/index.html" class="flex-1 inline-flex items-center justify-center gap-2 px-4 py-2.5 rounded-xl bg-emerald-600 hover:bg-emerald-500 text-white text-xs sm:text-sm font-semibold transition-all shadow-md shadow-emerald-500/20">
+                                <span>Abrir Projeto</span>
+                                <i class="fa-solid fa-arrow-up-right-from-square text-xs"></i>
+                            </a>
+                            <button onclick="openModal('projeto-terra')" class="px-3.5 py-2.5 rounded-xl bg-slate-800/80 hover:bg-slate-700 text-slate-200 text-xs font-semibold border border-slate-700 transition-all" title="Detalhes do projeto">
+                                <i class="fa-solid fa-circle-info"></i>
+                            </button>
+                        </div>
+                    </div>
+                </article>
+
+            </div>
+        </section>
+
+        <!-- SECTION 3: Hub Interativo de Fontes e Fomento -->
+        <section id="hub" class="py-12 px-4 sm:px-6 lg:px-8 max-w-7xl mx-auto w-full">
+
+            <!-- Header da Seção + Busca -->
+            <div class="flex flex-col md:flex-row md:items-end justify-between mb-8 gap-4">
+                <div>
+                    <div class="inline-flex items-center gap-2 text-xs font-bold uppercase tracking-wider text-brand-accent mb-2">
+                        <i class="fa-solid fa-compass"></i>
+                        <span>Referências &amp; Fomento</span>
+                    </div>
+                    <h2 class="font-display text-2xl sm:text-3xl font-bold text-white mb-2">
+                        Ecossistema &amp; Fontes de Conhecimento
+                    </h2>
+                    <p class="text-slate-400 text-sm max-w-xl">
+                        Acesso direto às plataformas de fomento, órgãos regionais, publicações internacionais e novidades em IA vinculadas à pesquisa.
+                    </p>
+                </div>
+
+                <!-- Busca Rápida -->
+                <div class="relative min-w-[260px] md:w-72">
+                    <i class="fa-solid fa-magnifying-glass absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-400 text-sm"></i>
+                    <input type="text" id="searchInput" placeholder="Buscar portal ou palavra-chave..."
+                        class="w-full pl-10 pr-4 py-2.5 rounded-xl bg-brand-card border border-slate-800 text-sm text-white placeholder-slate-500 focus:outline-none focus:border-brand-accent transition-all">
+                </div>
+            </div>
+
+            <!-- Filtros por Categoria -->
+            <div class="flex flex-wrap gap-2 mb-8" id="filterContainer">
+                <button class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border transition-all bg-brand-accent border-brand-accent text-white flex items-center gap-2" data-filter="all">
+                    <i class="fa-solid fa-border-all text-xs"></i> Todos
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-800 bg-brand-card text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-2" data-filter="fomento">
+                    <i class="fa-solid fa-landmark text-xs"></i> Fomento Nacional
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-800 bg-brand-card text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-2" data-filter="regional">
+                    <i class="fa-solid fa-map-location-dot text-xs"></i> Regional (FAPERN)
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-800 bg-brand-card text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-2" data-filter="ieee">
+                    <i class="fa-solid fa-book-journal-whills text-xs"></i> IEEE &amp; Standards
+                </button>
+                <button class="filter-btn px-4 py-2 rounded-lg text-xs sm:text-sm font-semibold border border-slate-800 bg-brand-card text-slate-400 hover:text-white hover:border-slate-700 transition-all flex items-center gap-2" data-filter="ai">
+                    <i class="fa-solid fa-microchip text-xs"></i> Novidades em IA
+                </button>
+            </div>
+
+            <!-- Grid de Cards Interativos -->
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-6" id="cardsGrid">
+
+                <!-- Card 1: CNPq -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between card-item" data-category="fomento" data-keywords="cnpq lattes bolsas fomento edital governo federal">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-blue-500/10 border border-blue-500/20 text-blue-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-building-columns"></i>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-blue-500/10 text-blue-400 border border-blue-500/20">Fomento</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">CNPq</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Conselho Nacional de Desenvolvimento Científico e Tecnológico. Plataforma Lattes, bolsas de produtividade e chamadas públicas para apoio à pesquisa.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                        <button onclick="openModal('cnpq')" class="text-xs font-semibold text-brand-cyan hover:underline flex items-center gap-1.5">
+                            Saiba mais <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <a href="https://www.gov.br/cnpq" target="_blank" rel="noopener" class="text-slate-400 hover:text-white text-sm" title="Abrir link externo">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 2: FAPERN -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between card-item" data-category="regional" data-keywords="fapern rio grande do norte rn pesquisa regional editais estado">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-emerald-500/10 border border-emerald-500/20 text-emerald-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-location-dot"></i>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-emerald-500/10 text-emerald-400 border border-emerald-500/20">RN Regional</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">FAPERN</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Fundação de Apoio à Pesquisa do Estado do Rio Grande do Norte. Incentivo e financiamento da ciência, tecnologia e inovação potiguar.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                        <button onclick="openModal('fapern')" class="text-xs font-semibold text-emerald-400 hover:underline flex items-center gap-1.5">
+                            Saiba mais <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <a href="https://fapern.rn.gov.br/" target="_blank" rel="noopener" class="text-slate-400 hover:text-white text-sm" title="Abrir link externo">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 3: IEEE -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between card-item" data-category="ieee" data-keywords="ieee xplore artigos engenharia normas standards artigos cientificos">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-indigo-500/10 border border-indigo-500/20 text-indigo-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-network-wired"></i>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-indigo-500/10 text-indigo-400 border border-indigo-500/20">Global IEEE</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">IEEE Xplore</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Institute of Electrical and Electronics Engineers. Biblioteca digital de ponta em engenharia, computação e inteligência artificial.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                        <button onclick="openModal('ieee')" class="text-xs font-semibold text-brand-accent hover:underline flex items-center gap-1.5">
+                            Saiba mais <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <a href="https://ieeexplore.ieee.org/" target="_blank" rel="noopener" class="text-slate-400 hover:text-white text-sm" title="Abrir link externo">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+                <!-- Card 4: Novidades em IA -->
+                <div class="glass-card rounded-2xl p-6 flex flex-col justify-between card-item" data-category="ai" data-keywords="inteligencia artificial llm arxiv openai machine learning deep learning ia novidades">
+                    <div>
+                        <div class="flex items-center justify-between mb-4">
+                            <div class="w-12 h-12 rounded-xl bg-purple-500/10 border border-purple-500/20 text-purple-400 flex items-center justify-center text-xl">
+                                <i class="fa-solid fa-brain"></i>
+                            </div>
+                            <span class="text-[10px] uppercase font-bold tracking-wider px-2.5 py-1 rounded-full bg-purple-500/10 text-purple-400 border border-purple-500/20">Avanços IA</span>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-white mb-2">Tendências em IA</h3>
+                        <p class="text-slate-400 text-sm mb-4 line-clamp-3">
+                            Acompanhamento dos artigos recentes no arXiv, Hugging Face, avanços em Generative AI, LLMs e novos frameworks computacionais.
+                        </p>
+                    </div>
+                    <div class="pt-4 border-t border-slate-800/60 flex items-center justify-between">
+                        <button onclick="openModal('ai')" class="text-xs font-semibold text-brand-purple hover:underline flex items-center gap-1.5">
+                            Saiba mais <i class="fa-solid fa-arrow-right text-[10px]"></i>
+                        </button>
+                        <a href="https://arxiv.org/list/cs.AI/recent" target="_blank" rel="noopener" class="text-slate-400 hover:text-white text-sm" title="Abrir link externo">
+                            <i class="fa-solid fa-arrow-up-right-from-square"></i>
+                        </a>
+                    </div>
+                </div>
+
+            </div>
+
+            <!-- Estado Vazio -->
+            <div id="noResults" class="hidden text-center py-12">
+                <i class="fa-solid fa-folder-open text-4xl text-slate-600 mb-3"></i>
+                <p class="text-slate-400 text-base">Nenhum card encontrado para os termos pesquisados.</p>
+            </div>
+        </section>
+    </main>
+
+    <!-- SECTION 4: Rodapé e Links -->
+    <footer id="contato" class="relative z-10 border-t border-slate-800/80 bg-brand-dark/90 mt-16 py-12 px-4 sm:px-6 lg:px-8">
+        <div class="max-w-7xl mx-auto flex flex-col md:flex-row items-start md:items-center justify-between gap-8">
+            <div>
+                <div class="flex items-center gap-2.5 mb-2">
+                    <i class="fa-solid fa-graduation-cap text-brand-cyan"></i>
+                    <span class="font-display font-bold text-lg text-white">IFRN • Campus Canguaretama</span>
+                </div>
+                <p class="text-slate-400 text-xs sm:text-sm max-w-lg">
+                    Portal de integração dos projetos de extensão, pesquisa e inclusão produtiva no território do Litoral Sul Potiguar.
+                </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-x-6 gap-y-2 text-xs sm:text-sm text-slate-400">
+                <a href="../projeto1/index.html" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-briefcase text-indigo-400"></i> Turismo &amp; Eventos
+                </a>
+                <a href="../ProjetoCicloDeColetaValidacao/index.html" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-database text-cyan-400"></i> PNP: CCV
+                </a>
+                <a href="../ProjetoViverDaTerra/index.html" class="hover:text-white transition-colors inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-seedling text-emerald-400"></i> Viver da Terra
+                </a>
+                <span class="text-slate-700 hidden sm:inline">|</span>
+                <a href="https://www.gov.br/cnpq" target="_blank" rel="noopener" class="hover:text-white transition-colors">CNPq</a>
+                <a href="https://fapern.rn.gov.br/" target="_blank" rel="noopener" class="hover:text-white transition-colors">FAPERN</a>
+                <a href="https://www.ieee.org/" target="_blank" rel="noopener" class="hover:text-white transition-colors">IEEE</a>
+                <a href="https://arxiv.org/" target="_blank" rel="noopener" class="hover:text-white transition-colors">arXiv AI</a>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto mt-8 pt-6 border-t border-slate-800/60 text-center text-xs text-slate-500">
+            &copy; 2026 IFRN Campus Canguaretama • Projetos de Extensão. Todos os direitos reservados.
+        </div>
+    </footer>
+
+    <!-- MODAL DE DETALHES -->
+    <div id="detailModal" class="fixed inset-0 z-50 flex items-center justify-center p-4 sm:p-6 bg-black/75 modal-blur opacity-0 pointer-events-none transition-all duration-300">
+        <div class="glass-card bg-brand-card/95 rounded-2xl w-[92vw] max-w-4xl max-h-[85vh] p-6 sm:p-8 relative border border-slate-700 shadow-2xl transform scale-95 transition-all duration-300 flex flex-col" id="modalContainer">
+            <!-- Botão Fechar -->
+            <button onclick="closeModal()" class="absolute top-4 right-4 text-slate-400 hover:text-white w-9 h-9 rounded-full bg-slate-800/70 hover:bg-slate-700 flex items-center justify-center z-10 transition-colors" aria-label="Fechar janela">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+
+            <!-- Conteúdo Dinâmico do Modal -->
+            <div id="modalContent" class="overflow-y-auto pr-2 custom-scrollbar">
+                <!-- Inserido via JavaScript -->
+            </div>
+        </div>
+    </div>
+
+    <!-- JAVASCRIPT DE INTERATIVIDADE -->
+    <script src="script.js"></script>
+</body>
+</html>
