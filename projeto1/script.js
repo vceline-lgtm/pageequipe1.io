@@ -200,7 +200,11 @@ function runSimulation() {
     const curso = cursoEl ? cursoEl.value : 'superior';
     const obj = objEl ? objEl.value : 'pratica_curso';
 
-    if (obj === 'primeiro_emprego' && (idade === '14-17' || idade === '18-24' || idade === 'pcd')) {
+    const isJovemAprendiz =
+      (obj === 'primeiro_emprego' && (idade === '14-17' || idade === '18-24' || idade === 'pcd')) ||
+      (idade === '14-17' && curso === 'tecnico' && obj === 'pratica_curso');
+
+    if (isJovemAprendiz) {
       resBadge.textContent = 'Modalidade Recomendada: Jovem Aprendiz';
       resBadge.className = 'tag tag-purple';
       resTitle.textContent = 'Programa Jovem Aprendiz (Lei nº 10.097/2000)';
@@ -236,7 +240,20 @@ function runSimulation() {
     const meta = metaEl ? metaEl.value : 'estagio_gestur';
     const porte = porteEl ? porteEl.value : 'com_supervisor';
 
-    if (meta === 'cota_aprendiz') {
+    if (seg === 'eventos' && meta === 'estagio_eventos' && porte === 'com_supervisor') {
+      resBadge.textContent = 'Modalidade Recomendada: Jovem Aprendiz';
+      resBadge.className = 'tag tag-purple';
+      resTitle.textContent = 'Programa Jovem Aprendiz (Lei nº 10.097/2000)';
+      resHours.textContent = 'Jornada: 4h a 6h diárias';
+      resDesc.textContent = 'A contratação de Jovem Aprendiz integra o suporte operacional e a coordenação de eventos com formação teórico-prática supervisionada no setor, fortalecendo a equipe com respaldo da Lei nº 10.097/2000.';
+
+      items = [
+        { id: 'emp_ap_1', text: 'Calcular a cota obrigatória com base nas funções da CBO da empresa' },
+        { id: 'emp_ap_2', text: 'Articular parceria com instituição formadora local credenciada' },
+        { id: 'emp_ap_3', text: 'Celebrar Contrato Especial de Aprendizagem e anotar a CTPS' },
+        { id: 'emp_ap_4', text: 'Garantir escala de trabalho compatível com as aulas teóricas' }
+      ];
+    } else if (meta === 'cota_aprendiz') {
       resBadge.textContent = 'Diretriz Patronal: Contratação de Aprendiz';
       resBadge.className = 'tag tag-purple';
       resTitle.textContent = 'Cumprimento de Cota Legal de Aprendizagem';
