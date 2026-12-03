@@ -200,7 +200,11 @@ function runSimulation() {
     const curso = cursoEl ? cursoEl.value : 'superior';
     const obj = objEl ? objEl.value : 'pratica_curso';
 
-    if (obj === 'primeiro_emprego' && (idade === '14-17' || idade === '18-24' || idade === 'pcd')) {
+    const isJovemAprendiz =
+      (obj === 'primeiro_emprego' && (idade === '14-17' || idade === '18-24' || idade === 'pcd')) ||
+      (idade === '14-17' && curso === 'tecnico' && obj === 'pratica_curso');
+
+    if (isJovemAprendiz) {
       resBadge.textContent = 'Modalidade Recomendada: Jovem Aprendiz';
       resBadge.className = 'tag tag-purple';
       resTitle.textContent = 'Programa Jovem Aprendiz (Lei nº 10.097/2000)';
@@ -236,7 +240,20 @@ function runSimulation() {
     const meta = metaEl ? metaEl.value : 'estagio_gestur';
     const porte = porteEl ? porteEl.value : 'com_supervisor';
 
-    if (meta === 'cota_aprendiz') {
+    if (seg === 'eventos' && meta === 'estagio_eventos' && porte === 'com_supervisor') {
+      resBadge.textContent = 'Modalidade Recomendada: Jovem Aprendiz';
+      resBadge.className = 'tag tag-purple';
+      resTitle.textContent = 'Programa Jovem Aprendiz (Lei nº 10.097/2000)';
+      resHours.textContent = 'Jornada: 4h a 6h diárias';
+      resDesc.textContent = 'A contratação de Jovem Aprendiz integra o suporte operacional e a coordenação de eventos com formação teórico-prática supervisionada no setor, fortalecendo a equipe com respaldo da Lei nº 10.097/2000.';
+
+      items = [
+        { id: 'emp_ap_1', text: 'Calcular a cota obrigatória com base nas funções da CBO da empresa' },
+        { id: 'emp_ap_2', text: 'Articular parceria com instituição formadora local credenciada' },
+        { id: 'emp_ap_3', text: 'Celebrar Contrato Especial de Aprendizagem e anotar a CTPS' },
+        { id: 'emp_ap_4', text: 'Garantir escala de trabalho compatível com as aulas teóricas' }
+      ];
+    } else if (meta === 'cota_aprendiz') {
       resBadge.textContent = 'Diretriz Patronal: Contratação de Aprendiz';
       resBadge.className = 'tag tag-purple';
       resTitle.textContent = 'Cumprimento de Cota Legal de Aprendizagem';
@@ -451,4 +468,281 @@ function fallbackCopyText(text, successMsg) {
 // Inicialização ao carregar o DOM
 document.addEventListener('DOMContentLoaded', function() {
   initApp();
+  initCarousels();
 });
+
+/**
+ * Carrossel acessível com CSS Scroll Snap, looping via `order` e fallback de `scrollend`
+ */
+function initCarousels() {
+  const carousels = document.querySelectorAll('.carousel');
+  carousels.forEach(setupCarousel);
+}
+
+function setupCarousel(carousel) {
+  const track = carousel.querySelector('.carousel-track');
+  const markersNav = carousel.querySelector('.carousel-markers');
+  const autoplayBtn = carousel.querySelector('.carousel-autoplay-btn');
+  const statusEl = carousel.querySelector('[role="status"]');
+  if (!track || !markersNav) return;
+
+  const slides = Array.from(track.children);
+  const total = slides.length;
+  if (total === 0) return;
+
+  if (!CSS.supports('order: sibling-count()')) {
+    track.style.setProperty('--children-count', String(total));
+  }
+
+  const markers = slides.map(function(slide, index) {
+    const btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('aria-label', slide.getAttribute('data-marker-name') || ('Ir para o slide ' + (index + 1)));
+    btn.addEventListener('click', function() {
+      goToSlideByMarker(index);
+      restartAutoplay();
+    });
+    markersNav.appendChild(btn);
+    return btn;
+  });
+
+  let pendingTarget = null;
+  let scrollStartPos = null;
+  let lastSettledIndex = null;
+  let rafId = null;
+  let settleTimer = null;
+  let autoplayTimer = null;
+  const reducedMotionQuery = window.matchMedia('(prefers-reduced-motion: reduce)');
+  let isUserPaused = reducedMotionQuery.matches;
+  let isHoverOrFocus = false;
+
+  function getVisualSlides() {
+    return slides.slice().sort(function(a, b) {
+      const orderA = parseInt(getComputedStyle(a).order, 10) || 0;
+      const orderB = parseInt(getComputedStyle(b).order, 10) || 0;
+      if (orderA !== orderB) return orderA - orderB;
+      return slides.indexOf(a) - slides.indexOf(b);
+    });
+  }
+
+  function getNearestSlideIndex() {
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    let bestIndex = 0;
+    let bestDist = Infinity;
+    slides.forEach(function(slide, index) {
+      const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+      const dist = Math.abs(slideCenter - trackCenter);
+      if (dist < bestDist) {
+        bestDist = dist;
+        bestIndex = index;
+      }
+    });
+    return bestIndex;
+  }
+
+  function setActiveMarker(index) {
+    markers.forEach(function(btn, i) {
+      if (i === index) {
+        if (btn.getAttribute('aria-current') !== 'true') {
+          btn.setAttribute('aria-current', 'true');
+        }
+      } else if (btn.hasAttribute('aria-current')) {
+        btn.removeAttribute('aria-current');
+      }
+    });
+  }
+
+  function scrollToSlideElement(slide) {
+    const trackCenter = track.scrollLeft + track.clientWidth / 2;
+    const slideCenter = slide.offsetLeft + slide.offsetWidth / 2;
+    const delta = slideCenter - trackCenter;
+    if (Math.abs(delta) > 1) {
+      track.scrollBy({ left: delta });
+    }
+  }
+
+  function compensateOrderChange(anchorSlide, mutator, lockOverflow) {
+    const beforeLeft = anchorSlide.offsetLeft;
+    const prevSnap = track.style.scrollSnapType;
+    const prevBehavior = track.style.scrollBehavior;
+    track.style.scrollSnapType = 'none';
+    track.style.scrollBehavior = 'auto';
+    if (lockOverflow) {
+      track.style.overflowX = 'hidden';
+    }
+
+    mutator();
+
+    const afterLeft = anchorSlide.offsetLeft;
+    const diff = afterLeft - beforeLeft;
+    if (diff !== 0) {
+      track.scrollLeft += diff;
+    }
+
+    track.style.scrollSnapType = prevSnap;
+    track.style.scrollBehavior = prevBehavior;
+
+    if (lockOverflow) {
+      requestAnimationFrame(function() {
+        requestAnimationFrame(function() {
+          track.style.overflowX = '';
+        });
+      });
+    }
+  }
+
+  function advanceNext() {
+    if (total >= 3 && track.style.getPropertyValue('--current') === 'initial') return;
+    const visual = getVisualSlides();
+    const baseIndex = pendingTarget !== null ? pendingTarget : getNearestSlideIndex();
+    const visualPos = visual.indexOf(slides[baseIndex]);
+    const targetVisualPos = visualPos + 1;
+    if (targetVisualPos >= visual.length) return;
+
+    const targetSlide = visual[targetVisualPos];
+    pendingTarget = slides.indexOf(targetSlide);
+    scrollStartPos = track.scrollLeft;
+    setActiveMarker(pendingTarget);
+    scrollToSlideElement(targetSlide);
+  }
+
+  function goToSlideByMarker(index) {
+    const currentIndex = getNearestSlideIndex();
+    if (index === currentIndex && pendingTarget === null) return;
+
+    if (total >= 3) {
+      const anchor = slides[currentIndex];
+      compensateOrderChange(anchor, function() {
+        track.style.setProperty('--current', 'initial');
+      }, false);
+    }
+
+    pendingTarget = index;
+    scrollStartPos = track.scrollLeft;
+    setActiveMarker(index);
+    scrollToSlideElement(slides[index]);
+  }
+
+  function handleSettle(announce) {
+    if (scrollStartPos !== null && Math.abs(track.scrollLeft - scrollStartPos) < 1 && pendingTarget !== null) {
+      return;
+    }
+
+    const settledIndex = getNearestSlideIndex();
+    pendingTarget = null;
+    scrollStartPos = null;
+    setActiveMarker(settledIndex);
+
+    if (total >= 3) {
+      const currentProp = track.style.getPropertyValue('--current');
+      if (currentProp !== String(settledIndex)) {
+        const anchor = slides[settledIndex];
+        compensateOrderChange(anchor, function() {
+          track.style.setProperty('--current', String(settledIndex));
+        }, true);
+      }
+    }
+
+    if (announce && statusEl && lastSettledIndex !== settledIndex) {
+      statusEl.textContent = 'Slide ' + (settledIndex + 1) + ' de ' + total;
+    }
+    lastSettledIndex = settledIndex;
+  }
+
+  function stopAutoplay() {
+    if (autoplayTimer !== null) {
+      clearInterval(autoplayTimer);
+      autoplayTimer = null;
+    }
+  }
+
+  function startAutoplay() {
+    stopAutoplay();
+    if (isUserPaused || isHoverOrFocus || reducedMotionQuery.matches || total < 2) return;
+    autoplayTimer = setInterval(function() {
+      advanceNext();
+    }, 5000);
+  }
+
+  function restartAutoplay() {
+    stopAutoplay();
+    startAutoplay();
+  }
+
+  function updateAutoplayButton() {
+    if (!autoplayBtn) return;
+    const icon = autoplayBtn.querySelector('span');
+    if (isUserPaused) {
+      autoplayBtn.setAttribute('aria-label', 'Retomar apresentação automática');
+      autoplayBtn.setAttribute('title', 'Retomar apresentação automática');
+      if (icon) icon.innerHTML = '&#9654;';
+    } else {
+      autoplayBtn.setAttribute('aria-label', 'Pausar apresentação automática');
+      autoplayBtn.setAttribute('title', 'Pausar apresentação automática');
+      if (icon) icon.innerHTML = '&#10074;&#10074;';
+    }
+  }
+
+  if (autoplayBtn) {
+    autoplayBtn.addEventListener('click', function() {
+      isUserPaused = !isUserPaused;
+      updateAutoplayButton();
+      if (isUserPaused) {
+        stopAutoplay();
+      } else {
+        startAutoplay();
+      }
+    });
+  }
+
+  carousel.addEventListener('pointerenter', function() {
+    isHoverOrFocus = true;
+    stopAutoplay();
+  });
+
+  carousel.addEventListener('pointerleave', function() {
+    isHoverOrFocus = false;
+    startAutoplay();
+  });
+
+  carousel.addEventListener('focusin', function() {
+    isHoverOrFocus = true;
+    stopAutoplay();
+  });
+
+  carousel.addEventListener('focusout', function(event) {
+    if (!carousel.contains(event.relatedTarget)) {
+      isHoverOrFocus = false;
+      startAutoplay();
+    }
+  });
+
+  track.addEventListener('scroll', function() {
+    if (pendingTarget === null && rafId === null) {
+      rafId = requestAnimationFrame(function() {
+        rafId = null;
+        if (pendingTarget === null) {
+          setActiveMarker(getNearestSlideIndex());
+        }
+      });
+    }
+
+    if (!('onscrollend' in window)) {
+      clearTimeout(settleTimer);
+      settleTimer = setTimeout(function() {
+        handleSettle(true);
+      }, 120);
+    }
+  }, { passive: true });
+
+  if ('onscrollend' in window) {
+    track.addEventListener('scrollend', function() {
+      handleSettle(true);
+    });
+  }
+
+  // Sincronização inicial silenciosa e início da troca automática
+  handleSettle(false);
+  updateAutoplayButton();
+  startAutoplay();
+}
